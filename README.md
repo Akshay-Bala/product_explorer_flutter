@@ -19,8 +19,8 @@ flutter doctor
 Clone the repository and enter the project folder:
 
 ```shell
-git clone https://github.com/Akshay-Bala/product_Explorer.git
-cd product_Explorer
+git clone https://github.com/Akshay-Bala/product_explorer_flutter.git
+cd product_explorer_flutter
 ```
 
 Install dependencies and start the app on a connected device or emulator:
@@ -44,6 +44,9 @@ Run the automated tests:
 ```shell
 flutter test
 ```
+
+The tests use mocked API responses, so they do not require a live API or an
+internet connection.
 
 Check the project for analysis issues:
 
