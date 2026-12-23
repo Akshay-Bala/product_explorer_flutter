@@ -9,12 +9,27 @@ class ProductRepositoryImpl implements ProductRepository {
   ProductRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<ProductResponseModel> getProducts({int limit = 20, int skip = 0}) {
-    return remoteDataSource.getProducts(limit: limit, skip: skip);
+  Future<ProductResponseModel> getProducts({
+    int limit = 20,
+    int skip = 0,
+    String search = '',
+    String? category,
+  }) {
+    return remoteDataSource.getProducts(
+      limit: limit,
+      skip: skip,
+      search: search,
+      category: category,
+    );
   }
 
   @override
   Future<ProductModel> getProductById(int id) {
     return remoteDataSource.getProductById(id);
+  }
+
+  @override
+  Future<List<String>> getCategories() {
+    return remoteDataSource.getCategories();
   }
 }

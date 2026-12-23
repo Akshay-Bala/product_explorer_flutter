@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../data/models/product_model.dart';
-import 'product_card.dart';
+import 'package:product_explorer/features/products/data/models/product_model.dart';
+import 'package:product_explorer/features/products/presentation/widgets/product_card.dart';
 
 class ProductGrid extends StatelessWidget {
   final List<ProductModel> products;
@@ -18,8 +17,7 @@ class ProductGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: products.length,
-      gridDelegate:
-          const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,

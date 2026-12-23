@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_explorer/core/constants/app_colors.dart';
 
 class EmptyView extends StatelessWidget {
   const EmptyView({super.key});
@@ -9,7 +10,11 @@ class EmptyView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.inventory_2_outlined, size: 65, color: Colors.grey),
+          const Icon(
+            Icons.inventory_2_outlined,
+            size: 65,
+            color: AppColors.mutedIcon,
+          ),
           const SizedBox(height: 16),
           const Text(
             'No products available',
@@ -18,7 +23,7 @@ class EmptyView extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Please check again later.',
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: AppColors.mutedText),
           ),
         ],
       ),

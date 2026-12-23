@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:product_explorer/core/constants/app_colors.dart';
 
 class ErrorView extends StatelessWidget {
   final String message;
@@ -14,7 +15,11 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 65, color: Colors.grey),
+            const Icon(
+              Icons.cloud_off_outlined,
+              size: 65,
+              color: AppColors.mutedIcon,
+            ),
             const SizedBox(height: 16),
             const Text(
               'Something went wrong!',
