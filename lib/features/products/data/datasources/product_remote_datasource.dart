@@ -1,9 +1,20 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:product_explorer/core/constants/api_constants.dart';
 import 'package:product_explorer/features/products/data/models/product_model.dart';
 import 'package:product_explorer/features/products/data/models/product_response_model.dart';
+
+class ProductNetworkException implements Exception {
+  const ProductNetworkException(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'Product network request failed: $cause';
+}
 
 class ProductRemoteDataSource {
   final http.Client _client;
@@ -17,9 +28,18 @@ class ProductRemoteDataSource {
     final uri = Uri.parse(
       '${ApiConstants.baseUrl}$endpoint',
     ).replace(queryParameters: queryParameters);
-    final response = await _client
-        .get(uri, headers: {'Accept': 'application/json'})
-        .timeout(const Duration(seconds: 15));
+    late final http.Response response;
+    try {
+      response = await _client
+          .get(uri, headers: {'Accept': 'application/json'})
+          .timeout(const Duration(seconds: 15));
+    } on http.ClientException catch (error) {
+      throw ProductNetworkException(error);
+    } on SocketException catch (error) {
+      throw ProductNetworkException(error);
+    } on TimeoutException catch (error) {
+      throw ProductNetworkException(error);
+    }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw http.ClientException(
@@ -56,10 +76,10 @@ class ProductRemoteDataSource {
       );
 
       return ProductResponseModel.fromJson(
-        Map<String, dynamic>.from(
-          jsonDecode(response.body) as Map,
-        ),
+        Map<String, dynamic>.from(jsonDecode(response.body) as Map),
       );
+    } on ProductNetworkException {
+      rethrow;
     } on http.ClientException {
       rethrow;
     } catch (e) {
@@ -72,10 +92,10 @@ class ProductRemoteDataSource {
       final response = await _get('${ApiConstants.products}/$id');
 
       return ProductModel.fromJson(
-        Map<String, dynamic>.from(
-          jsonDecode(response.body) as Map,
-        ),
+        Map<String, dynamic>.from(jsonDecode(response.body) as Map),
       );
+    } on ProductNetworkException {
+      rethrow;
     } on http.ClientException {
       rethrow;
     } catch (e) {
@@ -88,6 +108,8 @@ class ProductRemoteDataSource {
       final response = await _get(ApiConstants.categories);
 
       return List<String>.from(jsonDecode(response.body) as List);
+    } on ProductNetworkException {
+      rethrow;
     } on http.ClientException {
       rethrow;
     } catch (e) {

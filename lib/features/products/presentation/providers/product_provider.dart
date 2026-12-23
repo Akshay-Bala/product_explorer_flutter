@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:product_explorer/core/network/http_client.dart';
+import 'package:product_explorer/features/products/data/datasources/product_local_datasource.dart';
 import 'package:product_explorer/features/products/data/datasources/product_remote_datasource.dart';
 import 'package:product_explorer/features/products/data/models/product_model.dart';
 import 'package:product_explorer/features/products/data/models/product_response_model.dart';
@@ -19,9 +20,14 @@ final productRemoteDataSourceProvider = Provider<ProductRemoteDataSource>((
   return ProductRemoteDataSource(ref.watch(httpClientProvider));
 });
 
+final productLocalDataSourceProvider = Provider<ProductLocalDataSource>((ref) {
+  return ProductLocalDataSource();
+});
+
 final productRepositoryProvider = Provider<ProductRepository>((ref) {
   return ProductRepositoryImpl(
     remoteDataSource: ref.watch(productRemoteDataSourceProvider),
+    localDataSource: ref.watch(productLocalDataSourceProvider),
   );
 });
 

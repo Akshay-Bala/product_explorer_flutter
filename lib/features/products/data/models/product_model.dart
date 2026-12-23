@@ -69,6 +69,29 @@ class ProductModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'category': category,
+      'price': price,
+      'discountPercentage': discountPercentage,
+      'rating': rating,
+      'stock': stock,
+      'brand': brand,
+      'thumbnail': thumbnail,
+      'images': images,
+      'availabilityStatus': availabilityStatus,
+      'warrantyInformation': warrantyInformation,
+      'shippingInformation': shippingInformation,
+      'returnPolicy': returnPolicy,
+      'sku': sku,
+      'weight': weight,
+      'dimensions': dimensions,
+    };
+  }
+
   double get discountedPrice {
     return price * (1 - discountPercentage / 100);
   }
