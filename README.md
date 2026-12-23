@@ -54,6 +54,21 @@ Check the project for analysis issues:
 flutter analyze
 ```
 
+## Screenshots
+
+The `screenshots/` folder contains example app screens:
+
+- [Products.png](screenshots/Products.png) — product list and categories.
+- [Search Products.png](screenshots/Search%20Products.png) — search results.
+- [Filter Products.png](screenshots/Filter%20Products.png) — filtered products.
+- [Loading Data.png](screenshots/Loading%20Data.png) — initial loading state.
+- [Filter Products Loading.png](screenshots/Filter%20Products%20Loading.png) —
+  loading state while filtering.
+- [Products Detailed Screen_1.png](screenshots/Products%20Detailed%20Screen_1.png) —
+  product details overview.
+- [Products Detailed Screen_2.png](screenshots/Products%20Detailed%20Screen_2.png) —
+  product details and information.
+
 ## How the app is organized
 
 - `lib/main.dart` starts the app.
